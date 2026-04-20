@@ -1,0 +1,109 @@
+# Installation Instructions
+
+## Prerequisites
+
+### Hardware
+- NVIDIA GPU with Compute Capability 3.0 or higher
+  - Tested on: NVIDIA RTX 3060 (Compute Capability 8.6)
+
+### Software
+- **CUDA Toolkit** >= 10.0 (tested with CUDA 11.x/12.x)
+  - Includes `nvcc` compiler and CUDA runtime
+  - Download: https://developer.nvidia.com/cuda-downloads
+- **g++** >= 5.0 with C++11 support
+- **GNU Make**
+- **wget** (for downloading test images)
+- **ImageMagick** (optional, for TIFF→PNG conversion)
+
+---
+
+## Installation Steps
+
+### 1. Install CUDA Toolkit
+
+#### Ubuntu/Debian
+```bash
+# Add NVIDIA package repository (if not already added)
+sudo apt update
+sudo apt install nvidia-cuda-toolkit
+
+# Verify installation
+nvcc --version
+nvidia-smi
+```
+
+#### Using NVIDIA's official installer
+```bash
+# Download from https://developer.nvidia.com/cuda-downloads
+# Follow the installation guide for your OS
+```
+
+### 2. Install Build Dependencies
+
+```bash
+# Ubuntu/Debian
+sudo apt install build-essential wget imagemagick
+
+# Verify
+g++ --version
+make --version
+```
+
+### 3. Clone and Build
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd gpu-capstone-project
+
+# Option A: Build and run everything automatically
+bash run.sh
+
+# Option B: Manual build
+bash scripts/download_images.sh   # Download test images
+make                               # Compile
+./bin/image_pipeline --all         # Run pipeline
+```
+
+### 4. Verify Installation
+
+```bash
+# Check that the binary was built
+ls -la bin/image_pipeline
+
+# Run with help flag
+./bin/image_pipeline --help
+
+# Run the full pipeline
+make run
+```
+
+---
+
+## Troubleshooting
+
+### "nvcc: command not found"
+```bash
+# Add CUDA to PATH
+export PATH=/usr/local/cuda/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+```
+
+### "No CUDA-capable device detected"
+- Ensure NVIDIA drivers are installed: `nvidia-smi`
+- Check CUDA device: `nvidia-smi -L`
+
+### Image download fails
+- Check internet connectivity
+- Manually download images from https://sipi.usc.edu/database/database.php?volume=misc
+- Place grayscale PNG images in `data/input/`
+
+---
+
+## Coursera Lab Environment
+
+If using the Coursera lab environment, CUDA toolkit and GPU are pre-installed.
+Simply run:
+```bash
+bash run.sh
+```

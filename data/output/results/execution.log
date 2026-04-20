@@ -1,0 +1,47 @@
+=== GPU Image Processing Pipeline - Execution Log ===
+Timestamp: Mon Apr 20 14:02:22 2026
+Input Directory: data/input
+Output Directory: data/output
+Number of Images: 7
+
+[14:00:14] Processing: 4.1.01 (256x256)
+  Histogram_Equalization: CPU=0.118 ms, GPU=0.303 ms, Speedup=0.4x
+  Sobel_Edge_Detection: CPU=1.196 ms, GPU=0.013 ms, Speedup=89.8x
+  Gaussian_Blur: CPU=0.579 ms, GPU=0.045 ms, Speedup=12.9x
+  Otsu_Thresholding: CPU=0.116 ms, GPU=0.116 ms, Speedup=1.0x
+[14:00:14] Processing: 4.1.02 (256x256)
+  Histogram_Equalization: CPU=0.098 ms, GPU=0.037 ms, Speedup=2.7x
+  Sobel_Edge_Detection: CPU=1.184 ms, GPU=0.008 ms, Speedup=144.5x
+  Gaussian_Blur: CPU=0.570 ms, GPU=0.033 ms, Speedup=17.4x
+  Otsu_Thresholding: CPU=0.125 ms, GPU=0.109 ms, Speedup=1.2x
+[14:00:14] Processing: 4.1.05 (256x256)
+  Histogram_Equalization: CPU=0.097 ms, GPU=0.035 ms, Speedup=2.8x
+  Sobel_Edge_Detection: CPU=1.194 ms, GPU=0.008 ms, Speedup=145.8x
+  Gaussian_Blur: CPU=0.554 ms, GPU=0.033 ms, Speedup=16.9x
+  Otsu_Thresholding: CPU=0.119 ms, GPU=0.105 ms, Speedup=1.1x
+[14:00:14] Processing: 4.2.01 (512x512)
+  Histogram_Equalization: CPU=0.513 ms, GPU=0.049 ms, Speedup=10.4x
+  Sobel_Edge_Detection: CPU=4.774 ms, GPU=0.016 ms, Speedup=291.4x
+  Gaussian_Blur: CPU=2.195 ms, GPU=0.118 ms, Speedup=18.6x
+  Otsu_Thresholding: CPU=0.278 ms, GPU=0.114 ms, Speedup=2.4x
+[14:00:14] Processing: 4.2.03 (512x512)
+  Histogram_Equalization: CPU=0.364 ms, GPU=0.042 ms, Speedup=8.7x
+  Sobel_Edge_Detection: CPU=4.726 ms, GPU=0.018 ms, Speedup=256.4x
+  Gaussian_Blur: CPU=2.239 ms, GPU=0.104 ms, Speedup=21.4x
+  Otsu_Thresholding: CPU=0.257 ms, GPU=0.130 ms, Speedup=2.0x
+[14:00:14] Processing: 5.1.09 (256x256)
+  Histogram_Equalization: CPU=0.088 ms, GPU=0.041 ms, Speedup=2.1x
+  Sobel_Edge_Detection: CPU=1.373 ms, GPU=0.009 ms, Speedup=149.0x
+  Gaussian_Blur: CPU=0.564 ms, GPU=0.033 ms, Speedup=17.2x
+  Otsu_Thresholding: CPU=0.114 ms, GPU=0.092 ms, Speedup=1.2x
+[14:00:14] Processing: 5.2.08 (512x512)
+  Histogram_Equalization: CPU=0.428 ms, GPU=0.042 ms, Speedup=10.2x
+  Sobel_Edge_Detection: CPU=4.716 ms, GPU=0.020 ms, Speedup=230.3x
+  Gaussian_Blur: CPU=2.225 ms, GPU=0.127 ms, Speedup=17.5x
+  Otsu_Thresholding: CPU=0.273 ms, GPU=0.111 ms, Speedup=2.5x
+
+=== Summary ===
+Total operations: 28
+Total CPU time: 31.077 ms
+Total GPU time: 1.912 ms
+Overall speedup: 16.3x
